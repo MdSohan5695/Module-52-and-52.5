@@ -1,8 +1,9 @@
 import React from "react";
 import { FaRegBookmark, FaShareAlt, FaStar, FaEye } from "react-icons/fa";
+import { Link } from "react-router";
 
 const NewsCard = ({ news }) => {
-  const { title, author, image_url, details, rating, total_view } = news;
+  const { id, title, author, image_url, details, rating, total_view } = news;
 
   return (
     <div className="card w-full bg-base-100 shadow-xl rounded-2xl border border-gray-200">
@@ -40,9 +41,9 @@ const NewsCard = ({ news }) => {
         {details.length > 200 ? (
           <p>
             {details.slice(0, 200)}...{" "}
-            <span className="text-secondary cursor-pointer font-medium">
+            <Link to={`/news-details/${id}`} className="text-secondary cursor-pointer font-medium">
               Read More
-            </span>
+            </Link>
           </p>
         ) : (
           <p>{details}</p>
